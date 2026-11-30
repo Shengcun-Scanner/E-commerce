@@ -18,10 +18,12 @@ Representa pedidos e seus itens, incluindo ciclo de vida do pedido e estados ind
 - Listar pedidos do cliente: `ListOrdersImpl`, exposto por `GET /customer/orders` com paginação.
 - Cancelar item do pedido: `CancelledOrderImpl`, exposto por `PUT /customer/orders/{orderId}/cancelled/{reservationId}`.
 - Listar todos os pedidos e pedidos por transporte: `ListAllOrdersImpl` e `ListOrderByTransportImpl`, usados por fluxos administrativos.
-- Confirmar entrega pelo cliente: `CustomerConfirmsDeliveryImpl`.
+- Confirmação de entrega pelo cliente: existem `CustomerConfirmsDelivery` e `CustomerConfirmsDeliveryImpl`, mas não localizei endpoint nem registro/injeção dessa implementação. A classe declara `OrderRepository` sem construtor ou mecanismo de injeção visível; não há evidência de fluxo funcional disponível ao cliente.
 - Transições de item: `AwaitingPaymentImpl`, `SeparationOrderImpl`, `TransportOrderImpl`, `DeliveredOrderImpl`, `CancelledOrderImpl`, `OrderStatusAfterInitiatingAnExchangeRequestImpl` e `OrderStatusAfterReviewImpl`.
 
 O estado do agregado `Order` é distinto do estado de cada `OrderItem`. `Order.pay()` valida total positivo e delega a transição para `OrderState`; as transições do item também são mediadas por `ItemState`.
+
+Há testes em `src/test/java/com/cleancode/ecommerce/order/` para pedido, mapper, listagem e estratégia de frete. Não localizei nessa pasta teste das transições dos estados do pedido e dos itens.
 
 ## Referências
 

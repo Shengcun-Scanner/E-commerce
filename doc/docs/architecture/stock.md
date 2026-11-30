@@ -9,7 +9,7 @@ Controla estoque, entradas de produtos, saídas e reservas. `application/dto` mo
 - Criar estoque: `CreateStockImpl`.
 - Adicionar entrada de produto ao estoque: `AddProductStockImpl`.
 - Consultar e reservar estoque: operações também são chamadas por integrações de `cart`; contratos/endpoints devem ser consultados em `StockController` e `StockRepositoryJpa`, pois não há classe de use case nomeada para cada operação na pasta de aplicação.
-- Confirmar reserva no checkout: `CheckoutImpl` localiza o estoque pela reserva e chama `Stock.confirmOrder(productId, reservationId)`.
+- Confirmar reserva no checkout: `CheckoutImpl` envia os IDs das reservas e produtos para `ConfirmStockReservations.execute(...)`. `ConfirmStockReservationsImpl` valida os dados, busca os estoques por reservas, confere a associação entre reserva e produto, chama `Stock.confirmOrder(productId, reservationId)` e salva os agregados alterados. Essa operação tem `@Transactional` no caso de uso do módulo `stock`.
 
 `Stock` é o agregado de consistência observado para entradas/saídas e reservas. `ReservationMapper`, `StockProductInputMapper` e `StockProductOutputMapper` traduzem os modelos para persistência. A política de expiração/cancelamento de reserva deve ser confirmada nos serviços que a chamam; não assumir prazo implícito.
 

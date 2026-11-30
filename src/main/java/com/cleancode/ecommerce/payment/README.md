@@ -21,6 +21,8 @@ Coordena o checkout, as estratégias de pagamento e o registro do pagamento. A i
 
 No checkout, a implementação busca cliente/carrinho, endereço principal, cria pedido/itens, calcula e valida total, processa a estratégia, atualiza o pedido/pagamento, confirma reservas, persiste pedido/pagamento, limpa o carrinho e publica evento. Se o pagamento falhar, persiste pedido e pagamento rejeitado e lança exceção. A classe não declara transação explícita; não assumir rollback completo em falha intermediária.
 
+Há teste de checkout em `src/test/java/com/cleancode/ecommerce/payment/application/service/payment/CheckoutImplTest.java`; isso não implica cobertura de todos os caminhos ou estratégias.
+
 ## Referências
 
 - [Controller](infra/controller/PaymentController.java)

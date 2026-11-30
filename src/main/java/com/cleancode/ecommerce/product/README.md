@@ -12,7 +12,7 @@ Gerencia catálogo, características de livros, bolsas e brinquedos, preço, mí
 - `application/usecase/` e `usecase/contract/`: operações de produto e contratos de entrada.
 - `domain/`: `Product`, propriedades comuns, políticas, status, exceções e repositório.
 - `domain/bag/`, `domain/books/` e `domain/toy/`: atributos específicos de bolsas, livros e brinquedos (`ToyType` e `AgeRange` no caso de brinquedos).
-- `infra/config/`, `controller/`, `gateway/`, `mapper/`, `persistence/`: composição, HTTP, adapter, conversão e entidades. Mappers e persistências de bolsa, livro e brinquedo têm subpastas próprias; `ToyMapper` converte `Toy` para `ToyEntity`, armazenada em `tb_toy` pela migração Flyway V36.
+- `infra/config/`, `controller/`, `gateway/`, `mapper/`, `persistence/`: composição, HTTP, adapter, conversão e entidades. Mappers e persistências de bolsa, livro e brinquedo têm subpastas próprias; `ToyMapper` converte `Toy` para `ToyEntity`, armazenada em `tb_toy` pela migração Flyway V28 (`V28__create_table_tb_toy.sql`).
 
 ## Casos de uso encontrados
 
