@@ -18,7 +18,7 @@ Controla estoque, entradas e saídas de produto e reservas consumidas pelo carri
 - Criar estoque: `CreateStockImpl`.
 - Adicionar entrada de produto: `AddProductStockImpl`.
 - Consultar/reservar/liberar estoque: integrações do carrinho usam o módulo por meio de seus contratos/repositório; não existe uma classe de caso de uso nomeada para cada operação em `application/usecase/`.
-- Confirmar reserva no checkout: `CheckoutImpl` busca estoque por ID de reserva, chama `Stock.confirmOrder(productId, reservationId)` e salva o agregado.
+- Confirmar reserva no checkout: `CheckoutImpl` chama `ConfirmStockReservations.execute(...)`, passando os IDs das reservas e dos produtos. `ConfirmStockReservationsImpl` valida os dados, busca os estoques, verifica se cada reserva pertence ao produto informado, chama `Stock.confirmOrder(productId, reservationId)` e salva os agregados. O caso de uso tem `@Transactional`.
 
 `Stock` é o ponto de consistência das operações de estoque. Regras de expiração e compensação da reserva dependem dos fluxos chamadores e não devem ser presumidas pelo nome do modelo.
 

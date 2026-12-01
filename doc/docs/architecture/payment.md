@@ -28,4 +28,4 @@ As operações são sequenciais na implementação. `CheckoutImpl` não declara 
 - [Gateway fake](../../../src/main/java/com/cleancode/ecommerce/payment/infra/fake/payment/)
 - [ADR Strategy e Factory](../adr/0005-payment-strategy-and-factory.md)
 
-Não foi encontrada uma pasta de testes específica para `payment` em `src/test/java`.
+Há teste do checkout em `src/test/java/com/cleancode/ecommerce/payment/application/service/payment/CheckoutImplTest.java`. A existência do teste não demonstra cobertura de todos os caminhos do fluxo ou das estratégias de pagamento.
